@@ -16,7 +16,7 @@ _**Table of Contents**_
 [5. Links & Resources Used]()
 
 
-<h2 id="project-setup">Project Setup & Structure</h2>
+<h2 id="project-setup">1. Project Setup & Structure</h2>
 
 **1.** This first thing we want to do is create the required files for our project and connect them. This project will only require vanilla HTML, CSS, and JavaScript, so we won't be adding in additional libraries or frameworks. In your desired directory, create the following files:
 
@@ -326,4 +326,4 @@ Here's what our project looks like so far:
 
 
 
-<h2 id="create-form">Creating the Mad Libs Form</h2>
+<h2 id="create-form">2. Creating the Mad Libs Form</h2>
