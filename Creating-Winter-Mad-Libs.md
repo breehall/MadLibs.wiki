@@ -7,7 +7,7 @@ _**Table of Contents**_
 
 [1. Project Setup & Structure](#project-setup)
 
-[2. Creating the Mad Libs Form]()
+[2. Creating the Mad Libs Form](#create-form)
 
 [3. Create Form Submit and Story Generation Functionality]()
 
@@ -150,7 +150,7 @@ At this point, your `MadLibs.html` should look like this:
     <title>Mad Libs</title>
 </head>
 <body>
-    <header id="intro" class="center">
+    <header>
         <h1 >Winter Mad Libs</h1>
         <h2>❄️Fun Facts About Winter ☃️</h2>
         <p><strong>Mad Libs</strong> are stories with words removed and replaced by blank spaces. Fill in the blanks for a fun winter story! Make sure to think outside the box. The wackier the better!</p>
@@ -181,7 +181,7 @@ body{
 
 ```
 <div class="container">
-    <header id="intro" class="center">
+    <header>
         <h1 >Winter Mad Libs</h1>
         <h2>❄️Fun Facts About Winter ☃️</h2>
         <p><strong>Mad Libs</strong> are stories with words removed and replaced by blank spaces. Fill in the blanks for a fun winter story! Make sure to think outside the box. The wackier the better!</p>
@@ -233,3 +233,97 @@ Things look ok now, but it's taking up a good majority of the width of the page.
 }
 ```
 
+The last styling adjustment we’ll make for now is adding a style to center the container in the middle of the screen so it doesn’t just stay at the top. There are lots of ways to do this, but I’m going to do it by adding flex to the parent of `.container` (which is the `<body>`) and telling it to `align-items: center;`. This will vertically align any child elements of body.
+
+We need to add a rule for height here because the flex will vertically center the child items based on the height of it’s content, but we want it to be the whole page, so we increase the height of the container to be the height of the entire page. But then, we get a scroll bar on the side. This is because we have two elements with heights set to 100%. I wouldn’t use this in all cases because it can get messy, but since we know we only care about the card in the middle, we’re going to set the overflow of y to hidden as well.
+
+Let's update the `body{}` rule:
+
+```
+body{
+    background: rgb(131,234,241);
+    background: linear-gradient(135deg, rgba(131,234,241,1) 9%, rgba(99,164,255,1) 99%);
+    font-family: 'Poppins', sans-serif;
+    height: 100%
+    display: flex;
+    align-items: center;
+    overflow-y: hidden;
+}
+```
+
+⭐ **Checkpoint**
+
+So far, we've completed the following:
+
+✅ Created the structure for our Mad Libs projects
+
+✅ Created our document `<header>` 
+
+✅ Created the initial styling for the project
+
+At this point, your `MadLibs.html` should look like this:
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./madlibs.css">
+    <title>Mad Libs</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 >Winter Mad Libs</h1>
+            <h2>❄️Fun Facts About Winter ☃️</h2>
+            <p><strong>Mad Libs</strong> are stories with words removed and replaced by blank spaces. Fill in the blanks for a fun winter story! Make sure to think outside the box. The wackier the better!</p>
+        </header>
+    </div>
+    <!-- JS Script inclusion -->
+    <script src="./madlibs.js"></script>
+</body>
+</html>
+```
+At this point, your `MadLibs.css` should look like this:
+
+```
+html{
+    height: 100%;
+}
+
+body{
+    height: 100%;
+    overflow-y: hidden;
+    background: rgb(131,234,241);
+    background: linear-gradient(135deg, rgba(131,234,241,1) 9%, rgba(99,164,255,1) 99%);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+}
+
+.container{
+    margin: 0 auto;
+    min-width: 60vw;
+    max-width: 70vw;
+    min-height: 60vh;
+    max-height: 90vh;
+    padding: 30px 0;
+    background-color: rgba(255,255,255,.6 );
+    border-radius: 20px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    overflow-y: auto;
+}
+```
+
+Here's what our project looks like so far:
+
+![Mad Libs - Progression #2](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%203.PNG)
+
+
+
+<h2 id="create-form">Creating the Mad Libs Form</h2>
