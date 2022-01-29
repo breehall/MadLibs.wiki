@@ -1,5 +1,8 @@
 This Wiki will walk you through the process of creating your own version of Winter Mad Libs. The full video tutorial can be found here.
 
+// TO DO: EXPLAIN WHERE TO FIND THE STORIES
+// TO DO: ADD LINKS / RESOURCES SECTION
+
 _**Table of Contents**_
 
 [1. Project Setup & Structure](#project-setup)
@@ -9,6 +12,8 @@ _**Table of Contents**_
 [3. Create Form Submit and Story Generation Functionality]()
 
 [4. Making This Tutorial Project Your Own]()
+
+[5. Links & Resources Used]()
 
 
 <h2 id="project-setup">Project Setup & Structure</h2>
@@ -21,7 +26,8 @@ _**Table of Contents**_
 
 `MadLibs.js` for added functionality
 
-**2.** Configure the HTML Document
+**2. Configure the HTML Document**
+
 After the files have been created, open `MadLibs.html`. Create a basic HTML5 page by creating or copying the HTML5 boiler plate code. 
 
 **Hint**: If you're using Visual Studio code, you can type `html:5` to render the boiler plate code for you. Not using Visual Studio Code? You can copy the HTML5 boiler plate code [here](https://www.freecodecamp.org/news/basic-html5-template-boilerplate-code-example/).
@@ -59,4 +65,112 @@ At this current point, the `MadLibs.html` should look something like this:
     <script src="./madlibs.js"></script>
 </body>
 </html>
+```
+
+**3. Create the Document `<header>`**
+
+Now that the structure of the project has been created and all required files have been connected, let's create the `<header>` for our page. The header will tell users what our app is, give a description about the game, and tell users how to play the game. Feel free to get creative with this!
+
+In the `<body>`, create a `<header>`. Inside of the `<header>` create the following:
+
+- An `<h1>` with the title of our project
+
+- An `<h2>` with the subtitle of our project. For this, I will be using the name of the story the users will be creating.
+
+- A `<p>` with an explanation of the game
+
+Here's what your `<header>` should look like:
+
+```
+<header>
+   <h1 >Winter Mad Libs</h1>
+   <h2>❄️Fun Facts About Winter ☃️</h2>
+   <p><strong>Mad Libs</strong> are stories with words removed and replaced by blank spaces. Fill in the blanks for a fun winter story! Make sure to think outside the box. The wackier the better!</p>
+</header>
+```
+
+At this point, we have a very bare bones app! If you open `MadLibs.html` in your browser, you won't see a lot, but you will be able to see the content from the `<header>` we just created. Here's an example of what you should see:
+
+![Mad Libs Checkpoint #1](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%201.PNG)
+
+**4. Add Styling to the Header and Home Page**
+
+The styling for this app is completely optional as you may want to style your app a different way. The styling that I create in this tutorial is just what I think looks nice. Get as creative as you would like! Open `MadLibs.css` to get started.
+
+- Add a Background: The first thing I'm going to tackle is the background. Let's add a rule that targets the `body` to add a nice blue gradient. 
+
+```
+body{
+    background-color: #63a4ff;
+    background-image: linear-gradient(315deg, #63a4ff 0%, #83eaf1 74%);
+}
+```
+
+Now, when you take a look at this change in your browser, you may notice that the gradient is repeated for the height of our header section. That's not exactly what we want. It should span the height of the entire document, so add a rule to target the `html` and give it a `height` of 100%.
+
+```
+html{
+    height: 100%;
+}
+```
+
+**Hint:** Gradients can be very tricky to work with, so don't feel like you always have to create them on your own. There are lots of designers and developers who have submitted their work to make our lives a little easier. The gradient being used here can be found [here](https://www.eggradients.com/category/blue-gradient) on EggGradients.com.
+
+- Update the Document Font: Let's change the basic Times New Roman font within our app. Google has a whole repo of free fonts that can be added to your projects. They're free and easy to use. For this app, I'll be using `Poppins`, but visit [fonts.google.com](https://fonts.google.com) to check out all of the fonts that are available.
+
+Once the font has been selected on Google Fonts, they provide us with a `<link>` to use in the `<head>` of our HTML that will link the font so we can use it. We're going to copy all three links provided by Google and add them to our `MadLibs.html` in the `<head>` between the existing metadata and the link to `MadLibs.css`. 
+
+```
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+```
+
+After the links have been added to `MadLibs.html`, we will be able to use them in our CSS. In `MadLibs.css`, let's add a style to the existing `body{}` rule to set the `font-family` of our body to Poppins.
+
+```
+font-family: 'Poppins', sans-serif
+```
+
+⭐ **Checkpoint**
+
+At this point, your `MadLibs.html` should look like this:
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./madlibs.css">
+    <title>Mad Libs</title>
+</head>
+<body>
+    <header id="intro" class="center">
+        <h1 >Winter Mad Libs</h1>
+        <h2>❄️Fun Facts About Winter ☃️</h2>
+        <p><strong>Mad Libs</strong> are stories with words removed and replaced by blank spaces. Fill in the blanks for a fun winter story! Make sure to think outside the box. The wackier the better!</p>
+    </header>
+    <!-- JS Script inclusion -->
+    <script src="./madlibs.js"></script>
+</body>
+</html>
+```
+
+At this point, your `MadLibs.css` should look like this:
+
+```
+html{
+    height: 100%;
+}
+
+body{
+    background: rgb(131,234,241);
+    background: linear-gradient(135deg, rgba(131,234,241,1) 9%, rgba(99,164,255,1) 99%);
+    font-family: 'Poppins', sans-serif;
+}
 ```
