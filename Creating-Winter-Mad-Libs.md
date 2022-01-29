@@ -129,7 +129,7 @@ Once the font has been selected on Google Fonts, they provide us with a `<link>`
 After the links have been added to `MadLibs.html`, we will be able to use them in our CSS. In `MadLibs.css`, let's add a style to the existing `body{}` rule to set the `font-family` of our body to Poppins.
 
 ```
-font-family: 'Poppins', sans-serif
+font-family: 'Poppins', sans-serif;
 ```
 
 ⭐ **Checkpoint**
@@ -174,3 +174,62 @@ body{
     font-family: 'Poppins', sans-serif;
 }
 ```
+
+- Create a Glassy Background for the Game Board: In order to make the game board stand out from the background, let's add some styling to play area. This will require us to make a slight adjustment to our structure. Let's create a container `<div>` that will hold our `<header>` and soon our `<main>`. Give it the `class="container"` so we can apply styles to it. 
+
+**Note:** Be sure to add this the new elements **above** the JavaScript inclusion tag.
+
+```
+<div class="container">
+    <header id="intro" class="center">
+        <h1 >Winter Mad Libs</h1>
+        <h2>❄️Fun Facts About Winter ☃️</h2>
+        <p><strong>Mad Libs</strong> are stories with words removed and replaced by blank spaces. Fill in the blanks for a fun winter story! Make sure to think outside the box. The wackier the better!</p>
+    </header>
+</div>
+```
+
+Over in `MadLibs.css`, we're going to create a new rule to target the `container` class and give it a white background with 60% opacity. This is going to create the glassy effect for us.
+
+```
+.container{
+    background-color: rgba(255,255,255,.6 );
+}
+```
+This looks nice, but we can make it look better by adding a border-radius and shadows. Let's give the container a `border-radius` of `20px` and `padding`.
+
+```
+.container{
+    background-color: rgba(255,255,255,.6 );
+    padding: 30px 0;
+    border-radius: 20px;
+}
+```
+
+Let's give the container some dimension by adding a shadow. Similar to the gradients from above, you don't have to be an expert at shadows to use them. I found lots of great shadows on [getcssscan.com](https://getcssscan.com/css-box-shadow-examples). Once I found one I liked, I just had to plug in the code! Let's update the `.container` rule with a shadow.
+
+```
+.container{
+    background-color: rgba(255,255,255,.6 );
+    padding: 30px 0;
+    border-radius: 20px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+```
+
+Things look ok now, but it's taking up a good majority of the width of the page. Let's provide some height and width restrictions so we can still see the nice gradient in the background.
+
+```
+.container{
+    background-color: rgba(255,255,255,.6 );
+    padding: 30px 0;
+    border-radius: 20px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    min-width: 60vw;
+    max-width: 70vw;
+    min-height: 60vh;
+    max-height: 90vh;
+    margin: 0 auto;
+}
+```
+
