@@ -327,3 +327,182 @@ Here's what our project looks like so far:
 
 
 <h2 id="create-form">2. Creating the Mad Libs Form</h2>
+
+With the basic structure and styling of our app set, it's time to create the actual form that users will interact with to create and submit their Mad Libs. 
+
+In order to create our form, we'll be using a basic HTML `<form>` to compose our play area. The form inputs will be based on the amount of works that should be filled in to complete the story. The story we'll be using for this tutorial has 12 blanks the user must fill in, this means our form should have 12 inputs. If you're interested, you can find a like to the story we'll be using [here (Fun Facts About Winter)](https://www.enchantedlittleworld.com/winter-mad-libs/).
+
+**1. Create the structure of the play area**
+
+Let's create the area of the board where users will input their terms for Mad Libs. We always want to use semantic HTML, so in `MadLibs.html`, below the `<header>`, add a `<main>` containing a `<form>`. Be sure to give the `<form>` a `name` and `id`.
+
+```
+<main>
+      <form id=”madlibs-form” name=”madlibs-form”></form>
+</main>
+```
+
+take a second and think about the structure of our form. In the demo, after we input our text, and submit the form to generate the story, the input text goes away and the text on the Generate Button changes to Play Again. One little piece of set up we can do now to help us with that later is to break our form into two <section> elements. The first section will hold our inputs, and the other section will hold our submit button.
+
+```
+<main>
+    <form id=”madlibs-form” name=”madlibs-form”>
+        <section id="madlibs-inputs"></section>
+        <section id="madlibs-submit"></section>
+    </form>
+</main>
+```
+
+**2. Create Mad Libs Form Elements**
+
+Since Mad Libs is a word game, all of our `<input>` elements will have the `type` of `text`. Something that will be helpful for this step is having a list of inputs your specific story will need right next to you in a list as you develop. Most stories will have multiple inputs that require the same parts of speech, so we have to be good and consistent with our naming conventions.
+
+This two step process will need to be repeated for each term the user will have to submit. First, give each `<input>` a `<label>`. The label will be paired with an `<input>` and tell the browser which input the user is filling out. The `for` attribute maps the `<label>` to the `<input>`, so the text used on this attribute should match the `id` attribute of the `<input>`.
+
+_Label Example_
+
+```
+<label for="number">number</label>
+```
+
+_Input Example_
+
+```
+<input type="text" id="number" name="number" required>
+```
+
+We will be styling the `<input>` elements in a later step, so combine these two elements in a `<div>` with the class `input-group`.
+
+```
+<div class="input-group">
+    <label for="number">number</label>
+    <input type="text" id="number" name="number" required>
+</div>
+```
+
+Notice that we've also included the `required` attribute on the `<input>`. This is because we don't want anyone to be able to submit this form without completing all of the fields because they won't have a full story. By adding the `required` attribute, we're telling the submit button for the form to double check and make sure all fields are fill out. If not, the user has to go back and review parts they may have missed. Now, complete this process for all of your inputs. 
+
+**Note:**
+
+You may notice I’ve added some emojis to go with my labels. You don’t have to by any means, I just think they’re cute. But if you’re interested, I just got them from [emojipedia.com](www.emojipedia.com) where they allow you to copy and paste emojis. 
+
+Now that we have our inputs, all we need is a button to submit our form. Since we're "generating" a story for our users, let's call this button generate. This will be added in the `<section>` below the `madlibs-inputs` section we created earlier. This button is being used inside of a `<form>`, so be sure to set the `type` attribute to `submit`.
+
+```
+<section id="madlibs-submit">
+    <button type="submit">Generate</button>
+</section>
+```
+
+When completed, your `MadLibs.html` should look like this:
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./madlibs.css">
+    <title>Mad Libs</title>
+</head>
+<body>
+    <div class="container">
+        <header id="intro" class="center">
+            <h1 >Winter Mad Libs</h1>
+            <h2>❄️Fun Facts About Winter ☃️</h2>
+            <p><strong>Mad Libs</strong> are stories with words removed and replaced by blank spaces. Fill in the blanks for a fun winter story! Make sure to think outside the box. The wackier the better!</p>
+        </header>
+
+        <main>
+            <!-- Main MadLibs Form Input Area -->
+            <form id="madlibs-form" name="madlibs-form" onsubmit="submitMadLibs(event)">
+                <section id="madlibs-inputs">
+                    <div class="input-group">
+                        <label for="number">🔢 number</label>
+                        <input type="text" id="number" name="number" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="adjective_1">🦄 adjective</label>
+                        <input type="text" id="adjective_1" name="adjective_1" required>
+                    </div>
+        
+                    <div class="input-group">
+                        <label for="noun_1">✏️ noun</label>
+                        <input type="text" id="noun_1" name="noun_1" required>
+                    </div>
+        
+                    <div class="input-group">
+                        <label for="noun_2">✏️ noun</label>
+                        <input type="text" id="noun_2" name="noun_2" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="noun_3">✏️ noun</label>
+                        <input type="text" id="noun_3" name="noun_3" required>
+                    </div>
+        
+                    <div class="input-group">
+                        <label for="adjective_2">🦄 adjective</label>
+                        <input type="text" id="adjective_2" name="adjective_2" required>
+                    </div>
+        
+                    <div class="input-group">
+                        <label for="noun_4">✏️ noun</label>
+                        <input type="text" id="noun_4" name="noun_4" required>
+                    </div>
+        
+                    <div class="input-group">
+                        <label for="sport_1">🏀 sport</label>
+                        <input type="text" id="sport_1" name="sport_1" required>
+                    </div>
+        
+                    <div class="input-group">
+                        <label for="sport_2">🏀 sport</label>
+                        <input type="text" id="sport_2" name="sport_2" required>
+                    </div>
+        
+                    <div class="input-group">
+                        <label for="sport_3">🏀 sport</label>
+                        <input type="text" id="sport_3" name="sport_3" required>
+                    </div>
+        
+                    <div class="input-group">
+                        <label for="beverage">🧃 beverage</label>
+                        <input type="text" id="beverage" name="beverage" required>
+                    </div>
+        
+                    <div class="input-group">
+                        <label for="food">🍕 food</label>
+                        <input type="text" id="food" name="food" required>
+                    </div>
+                </section>
+                <section id="madlibs-submit">
+                   <button type="submit">Generate</button>
+                </section>
+            </form>
+        </main>
+    </div>
+    
+    
+    <!-- JS Script inclusion -->
+    <script src="./madlibs.js"></script>
+</body>
+</html>
+```
+
+If you hop over to the browser to check on your work, you should see something similar to this:
+
+![Mad Libs - Progression #4](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%204.PNG)
+
+
+
+
+
+
+
+
