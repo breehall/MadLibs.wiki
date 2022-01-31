@@ -499,7 +499,112 @@ If you hop over to the browser to check on your work, you should see something s
 
 ![Mad Libs - Progression #4](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%204.PNG)
 
+**3. Styling the Mad Libs Form Inputs**
 
+At this point, we have 99% of the inputs we'll be using to generate our Mad Libs! However, as you saw from the last progression photo, our form doesn't look great. The labels and elements are appearing side by side and it would be easier to read if they were stacked. Let's open `MadLibs.css` and give this form a facelift.
+
+- Add padding to form sections: Let's start by adding `padding` to `section` elements within the `<form>`. 
+
+```
+form section {
+    padding: 0 5%;
+    margin-top: 20px;
+}
+```
+
+There are lots of ways to achieve a stacked look for the `<label>` and `<input>`, but this time let's apply flex properties. This will allow us to stack input groups, allow them to flow from left to right, and wrap when there's no room left. In the game of Mad Libs, the users concept for the order of words doesn't matter too much.
+
+- Stack `<label>` and `<input>` elements: Let's target the `<div>` elements we encased the <label>` and `<input>` elements in, apply flex, and add a margin. 
+
+ ```
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+```
+
+This looks better already, but let's add some custom styling to the `<label>` and `<input>` elements. I like to pill shaped inputs, so let's give the `<input>` elements that treatment by making them taller, wider, and adjusting the `border-radius`. A thicker border and box shadow add dimension as well. 
+
+```
+.input-group label{
+    padding-left: 10px;
+}
+
+.input-group input[type="text"] {
+    height: 30px;
+    width: 250px;
+    border: 1px solid #edede8;
+    border-radius: 20px;
+    box-shadow: rgba(99, 99, 99, 0.1) 0px 2px 2px 0px;
+    padding-left: 10px;
+    margin: 3px 0 10px;
+}
+```
+
+After these quick styling changes, you `MadLibs.css` should look like this: 
+
+```
+html{
+    height: 100%;
+}
+
+body{
+    height: 100%;
+    overflow-y: hidden;
+    background: rgb(131,234,241);
+    background: linear-gradient(135deg, rgba(131,234,241,1) 9%, rgba(99,164,255,1) 99%);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+}
+
+.container{
+    margin: 0 auto;
+    min-width: 60vw;
+    max-width: 70vw;
+    min-height: 60vh;
+    max-height: 90vh;
+    padding: 30px 0;
+    background-color: rgba(255,255,255,.6 );
+    border-radius: 20px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    overflow-y: auto;
+}
+
+form section{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 5%;
+    margin-top: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+
+.input-group label{
+    padding-left: 10px;
+}
+
+.input-group input[type="text"] {
+    height: 30px;
+    width: 250px;
+    border: 1px solid #edede8;
+    border-radius: 20px;
+    box-shadow: rgba(99, 99, 99, 0.1) 0px 2px 2px 0px;
+    padding-left: 10px;
+    margin: 3px 0 10px;
+}
+```
+
+If you hop over to the browser to check on your work, you should see something similar to this:
+
+![Mad Libs - Progression #5](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%205.PNG)
 
 
 
