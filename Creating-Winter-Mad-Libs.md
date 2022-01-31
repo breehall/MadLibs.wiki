@@ -9,7 +9,7 @@ _**Table of Contents**_
 
 [2. Creating the Mad Libs Form](#create-form)
 
-[3. Create Form Submit and Story Generation Functionality]()
+[3. Create Form Submit and Story Generation Functionality](#form-submit)
 
 [4. Making This Tutorial Project Your Own]()
 
@@ -606,8 +606,47 @@ If you hop over to the browser to check on your work, you should see something s
 
 ![Mad Libs - Progression #5](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%205.PNG)
 
+**4. Connect Submit Button to Form**
+
+We’re going to step away from styling just for a second to connect our submit button to our form and connect our form to our JavaScript.
+
+Currently, if you select the Generate button (with inputs), it appears as though the page has refreshed, but when you take a look at the URL, it’s been updated to include our form inputs. This isn’t exactly what we want, so let’s tell our app what we do want.
+
+In `MadLibs.html`, let’s start by providing our `<form>` element with the `onsubmit` attribute. This is a space where we can pass in a function and tell our form exactly what to do when the submit button is clicked. Let’s give it a function that we’re going to wire up in our JavaScript file next.
+
+```
+<form id="madlibs-form" name="madlibs-form" onsubmit="submitMadLibs(event)">
+```
+
+Now, let's go over to `MadLibs.js` and create a simple function to ensure that it is connected to the submit properly. 
+
+```
+const submitMadLibs = (event) => {
+    alert('hey!');
+}
+```
+
+Now, when we fill out the form and generate, we get our "hey" message. However, the page still refreshes. What we can do to prevent the page from refreshing by adding one line. 
+
+```
+const submitMadLibs = (event) => {
+    alert('hey!');
+    event.preventDefault();
+}
+```
+
+Now, when we fill out our form and generate, we get our "hey" message and the page doesn’t refresh!
+
+⭐ **Checkpoint**
+
+So far, we've completed the following:
+
+✅ Created the Mad Libs playing board `<form>` with inputs
+
+✅ Styled the Mad Libs form 
+
+✅ Wired up the Mad Libs form to our JavaScript with a simple submit function
 
 
-
-
+<h2 id="form-submit">3. Create Form Submit and Story Generation Functionality</h2>
 
