@@ -503,12 +503,16 @@ If you hop over to the browser to check on your work, you should see something s
 
 At this point, we have 99% of the inputs we'll be using to generate our Mad Libs! However, as you saw from the last progression photo, our form doesn't look great. The labels and elements are appearing side by side and it would be easier to read if they were stacked. Let's open `MadLibs.css` and give this form a facelift.
 
-- Add padding to form sections: Let's start by adding `padding` to `section` elements within the `<form>`. 
+- Add padding to form sections: Let's start by adding `padding` to `section` elements within the `<form>`. We will also tell the section that its contents should use flex to display the `<label>` / `<input>` pairs in rows.  
 
 ```
 form section {
     padding: 0 5%;
     margin-top: 20px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 ```
 
