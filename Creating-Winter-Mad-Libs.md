@@ -497,7 +497,7 @@ When completed, your `MadLibs.html` should look like this:
 
 If you hop over to the browser to check on your work, you should see something similar to this:
 
-![Mad Libs - Progression #4](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%204.PNG)
+![Mad Libs - Progression #3](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%204.PNG)
 
 **3. Styling the Mad Libs Form Inputs**
 
@@ -608,7 +608,7 @@ form section{
 
 If you hop over to the browser to check on your work, you should see something similar to this:
 
-![Mad Libs - Progression #5](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%205.PNG)
+![Mad Libs - Progression #4](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%205.PNG)
 
 **4. Connect Submit Button to Form**
 
@@ -653,4 +653,199 @@ So far, we've completed the following:
 
 
 <h2 id="form-submit">3. Create Form Submit and Story Generation Functionality</h2>
+
+Now that our form is completely set up and connected to our JavaScript, it's time to create functionality that allows our app to accept and process user inputs. In order to do this, there are two main things we need to do:
+
+- Extract the user input (the players answers)
+- Combine the input with the shell of the Mad Libs story to create a full story
+
+**1. Retrieving Form Data**
+
+The first goal we need to accomplish is retrieving the Mad Libs form data to get our users inputs. Start by creating an object to store our form data. If you look at how we've set up our HTML, we've created inputs that will be perfect for creating key/value pairs we need to fill in the blanks of our story. We're going to utilize `FormData` which is a built in API that allows us to easily construct these key/value pairs from our form input.
+
+Let's create a new `FormData` object and direct it to our form. In this case, the `submitMadLibs` function will only be triggered on submit, so we can be guarenteed that the event target (passed into `submitMadLibs`) will always lead to our form. We also want the key/value pairs from our form, so we’re going to use `Object.fromEntries` to create an object for us with all of the form data.
+
+```
+const form = new FormData(event.target);
+const userSubmission = Object.fromEntries(form);
+```
+
+Let's add a console log to view our `userSubmission` object and view it in the browser to take a look at our data. 
+
+```
+console.log(userSubmission);
+```
+
+Once in the browser, open the Developer Tools and navigate to the console. Then, fill out the inputs within the Mad Libs form and submit. When you take a look at the console, what you should find is an object with unique keys. It should look similar to this:
+
+```
+adjective_1: "2"
+adjective_2: "6"
+beverage: "11"
+food: "12"
+noun_1: "3"
+noun_2: "4"
+noun_3: "5"
+noun_4: "7"
+number: "1"
+sport_1: "8"
+sport_2: "9"
+sport_3: "10"
+```
+
+**Note:** This is a perfect time to double check (or even triple check) to make sure you have all of the inputs that your story will require and that there are no duplicates with input naming.
+
+This gives us a simple object with all of our user form data! This can be accomplished in a number of ways, but I've chosen this way in particular because it makes the next step a little easier.
+
+**2. Generating the Story**
+
+When it comes to generating the story, it's as simple as using the object we created to fill in the blanks of the story. If styling isn't something important, you can easily use a template string to wire up the inputs and the story shell. 
+
+Since we've styled the remainder of the project, I'm going to keep on the same path. In order to do this, we're going to be composing HTML that will be inserted into the project with JavaScript. I'm doing this for two reasons:
+
+- We're going to add styling to the words that the user has inserted (that way they can see the parts they contributed).
+- By encasing the story block in a variable, I'm setting myself up for logic that I want to implement later that will remove our text inputs to show the story. Then, when the user wants to play again, we can use the same variable to remove the story and show the inputs again to reset.
+
+An easy way to start this process is by working in a basic text editor or using some empty space in `MadLibs.html`. Type our or copy and paste your Mad Libs shell with the blanks.
+1. Add a `<p>` to the beginning of the story and a `</p>` to the end of the story to encase the entire story in a paragraph. 
+2. In spots where there are blanks for user input, add a `<span>` with `class="inserted-text"`. This is going to allow us to style those inserted words later.
+
+```
+<span class="inserted-text"> </span>
+```
+
+3. Use the output generated from the `userSubmission` object in the console to fill in the blanks. The trick here is we're using a template string. This allows us to plop our object key/value pairs right into the story test. Being able to access the object directly makes this super easy.
+In order to use the object, you must surround the object like this: `${}`. Let's take a look at an example:
+
+If one of the keys in the `userSubmission` object is `adjective_1`, I would access the value with a `<span>` like this:
+
+```
+<span class="inserted-text">${userSubmission.adjective_1}</span>
+```
+
+This should be completed before every blank in the Mad Libs shell. Once the blanks have been filled in, add an `<h3>` to the top of your story (above the `<p>`).
+
+```
+<h3> Your completed story: </h3>
+```
+
+Your story should look something like this:
+
+```
+<h3>Your completed story:</h3>
+        <p>Winter is one of <span class="inserted-text">${userSubmission.number}</span> seasons of the year. 
+        The other seasons are <span class="inserted-text">${userSubmission.adjective_1}</span>, <span class="inserted-text">${userSubmission.noun_1}</span>, and
+        <span class="inserted-text"> ${userSubmission.noun_2}</span>.
+        Winter is the time of year with the <span class="inserted-text">${userSubmission.noun_3}</span> 
+        is the furthest from the Earth. The weather tends to be <span class="inserted-text">${userSubmission.adjective_2}</span> degrees in the winter, with
+        <span class="inserted-text">${userSubmission.noun_4} </span>
+        fall and cold temperatures. Some winter sports include <span class="inserted-text">${userSubmission.sport_1}</span>, 
+        <span class="inserted-text">${userSubmission.sport_2}</span>, and <span class="inserted-text">${userSubmission.sport_3}</span>.
+        Hot <span class="inserted-text">${userSubmission.beverage}</span>
+         with <span class="inserted-text">${userSubmission.food}</span> on top is a popular winter drink.</p>
+```
+
+It may look a little jumbled, but that's ok! We're now ready to use it in `MadLibs.js`. In the `submitMadLibs` function, under `userSubmission`, create a new variable for our story. **It is important here to use backticks (the character left of the 1 on they keyboard).** You won't be able to use single or double quotes. After you've created your variable, copy and paste the new heading and story with inserts into the variable.
+
+```
+  const story = `
+        <h3>Your completed story:</h3>
+        <p>Winter is one of <span class="inserted-text">${userSubmission.number}</span> seasons of the year. 
+        The other seasons are <span class="inserted-text">${userSubmission.adjective_1}</span>, <span class="inserted-text">${userSubmission.noun_1}</span>, and
+        <span class="inserted-text"> ${userSubmission.noun_2}</span>.
+        Winter is the time of year with the <span class="inserted-text">${userSubmission.noun_3}</span> 
+        is the furthest from the Earth. The weather tends to be <span class="inserted-text">${userSubmission.adjective_2}</span> degrees in the winter, with
+        <span class="inserted-text">${userSubmission.noun_4} </span>
+        fall and cold temperatures. Some winter sports include <span class="inserted-text">${userSubmission.sport_1}</span>, 
+        <span class="inserted-text">${userSubmission.sport_2}</span>, and <span class="inserted-text">${userSubmission.sport_3}</span>.
+        Hot <span class="inserted-text">${userSubmission.beverage}</span>
+         with <span class="inserted-text">${userSubmission.food}</span> on top is a popular winter drink.</p>
+    `;
+```
+
+Then, add a console log to view the story in the browser's Developer Tools. What you should find is our HTML story, but the inserts from the `userSubmission` object should be replaced with the words you used to test. 
+🎉 Take a quick moment to celebrate!  You have successfully created Mad Libs! It needs a little bit of shaping, but we're most of the way there!
+
+**A Few Considerations:**
+- If you're seeing blanks where your user input should be, check to ensure that you're object has the key that you're searching for. It can be easy to duplicate keys or accidently misspell them.
+- If you're concerned about new lines and spacing, it's important to note here that a template string does not omit spaces or new lines. You can either represent your story in your code as one long string (which will be broken up and wrapped in the browser), or create new lines where you see fit based on your story.
+
+**4. Hide the Main Play Area and Show the Story**
+
+Next, in order to allow users to the see the story they created, let's hide the Mad Libs play area and show our story. We can do this by updating our `MadLibs.html` slightly and adding a class to `MadLibs.css`.
+
+Open `MadLibs.html` and head to the bottom of the `<form>`. Between the ending of the `<form>` and end of the `<main>`, let's add a section for our completed story. We want to give it an id that we can target from `MadLibs.js`, and we want to give it `class="hide` which we will define in the next step.
+
+```
+<section id="completed-story" class="hide"></section>
+```
+
+Open `MadLibs.css` and add target the `.hide` class. We're going to give this class a `display` of `none`.
+
+```
+.hide {
+    display: none;
+}
+```
+
+Once you save, you shouldn't see any visual changes. However, if you inspect in the browser's Developer Tools, you should be able to see that the section is there within the HTML.
+
+Let's travel back over to `MadLibs.js` and work on our logic to toggle the Mad Libs play area and story section. Before we can start, we need to knew where exactly our story section is in our HTML. We can do this by targeting the id that we just created for the new section we added for the completed story. At the top of the file, use `document.getElementById('completed-story')` to retrieve our story container.
+
+```
+const storySection = document.getElementById('completed-story');
+```
+
+We have our story section, and it currently has no contents and it's hidden. Let's move down to the bottom of the `submitMadLibs` function to fix that. 
+
+When we created our story, we set ourselves up for this step very well. Our story is in the form of HTML, so we can just inject that into the `completed-story` section by targeting the `innerHTML` of the section and adding onto it.
+
+```
+storySection.innerHTML += story;
+```
+
+What did this do? We've added our generated story HTML to the empty section. At this time, there shouldn't be any visual changes because the `completed-story` section still has the `hide` class attached to it. We can remove that by targeting the `classList` on the element and removing the `hide` class.
+
+```
+storySection.classList.remove('hide');
+```
+
+Now, let's head over to the browser and see what we have so far. When we fill out the form and press submit, we have a new area that shows at the bottom! Here you should see your story and inputs (no HTML elements). If you are seeing HTML, try going back and making sure that you have an opening and closing tag for each element.
+
+You should see something like this:
+
+![Mad Libs - Progression #5](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%206.PNG)
+
+Your `MadLibs.js` should look like this:
+
+```
+const storySection = document.getElementById('completed-story');
+
+const submitMadLibs = (event) => {
+    //required to prevent the form from reloading on submit
+    event.preventDefault();
+    madLibsForm.classList.add('hide');
+
+    const form = new FormData(event.target);
+    const userSubmission = Object.fromEntries(form);
+
+    const story = `
+        <h3>Your completed story:</h3>
+        <p>Winter is one of <span class="inserted-text">${userSubmission.number}</span> seasons of the year. 
+        The other seasons are <span class="inserted-text">${userSubmission.adjective_1}</span>, <span class="inserted-text">${userSubmission.noun_1}</span>, and
+        <span class="inserted-text"> ${userSubmission.noun_2}</span>.
+        Winter is the time of year with the <span class="inserted-text">${userSubmission.noun_3}</span> 
+        is the furthest from the Earth. The weather tends to be <span class="inserted-text">${userSubmission.adjective_2}</span> degrees in the winter, with
+        <span class="inserted-text">${userSubmission.noun_4} </span>
+        fall and cold temperatures. Some winter sports include <span class="inserted-text">${userSubmission.sport_1}</span>, 
+        <span class="inserted-text">${userSubmission.sport_2}</span>, and <span class="inserted-text">${userSubmission.sport_3}</span>.
+        Hot <span class="inserted-text">${userSubmission.beverage}</span>
+         with <span class="inserted-text">${userSubmission.food}</span> on top is a popular winter drink.</p>
+    `;
+
+    storySection.innerHTML += story;
+    storySection.classList.remove('hide');
+
+}
+```
 
