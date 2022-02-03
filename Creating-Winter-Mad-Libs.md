@@ -6,7 +6,7 @@ This Wiki will walk you through the process of creating your own version of Wint
 
 ➡️ [Project Source Code](https://github.com/breehall/MadLibs)
 
-➡️ [Full YouTube Video Tutorial by Bree Hall]()
+➡️ [Full YouTube Video Tutorial by Bree Hall](https://youtu.be/PE7Wr-xzTU8)
 
 _**Table of Contents**_
 
