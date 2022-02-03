@@ -1,7 +1,12 @@
-This Wiki will walk you through the process of creating your own version of Winter Mad Libs. The full video tutorial can be found here.
+Mad Libs are stories with words removed and replaced by blank spaces. Each player fills in the blanks for a fun story! Make sure to think outside the box. The wackier, the better! 
 
-// TO DO: EXPLAIN WHERE TO FIND THE STORIES
-// TO DO: ADD LINKS / RESOURCES SECTION
+Before starting, you'll need to find a story to use for your Mad Libs. A simple Google search should lead you to tons of stories of different genres, or you can get creative and make your own!
+
+This Wiki will walk you through the process of creating your own version of Winter Mad Libs.
+
+➡️ [Project Source Code](https://github.com/breehall/MadLibs)
+
+➡️ [Full YouTube Video Tutorial by Bree Hall]()
 
 _**Table of Contents**_
 
@@ -11,9 +16,9 @@ _**Table of Contents**_
 
 [3. Create Form Submit and Story Generation Functionality](#form-submit)
 
-[4. Making This Tutorial Project Your Own]()
+[4. Making This Tutorial Project Your Own](#beyond-tutorial)
 
-[5. Links & Resources Used]()
+[5. Links & Resources Used](#links-resources)
 
 
 <h2 id="project-setup">1. Project Setup & Structure</h2>
@@ -848,4 +853,190 @@ const submitMadLibs = (event) => {
 
 }
 ```
+
+This is progress, but it's not exactly what we're looking for. When we're viewing the story, we don't want to view the input area. So, we need to use the `hide` class on the Mad Libs form just like we used on the `completed-story` section. We can basically follow the same steps.
+
+At the top of `MadLibs.js`, we need to target the Mad Libs form. We can do this by targeting the ID on the form.
+
+```
+const madLibsForm = document.getElementById('madlibs-form');
+```
+
+Now, inside of the `submitMadLibs` function, instead of removing a class from the class list, we want to add one. I'm going to add this above our logic to generate the Mad Libs story. That way, the screen doesn't bounce when adding the completed story to the bottom of the page before removing the form. Under the `event.preventDefault()` call, add:
+
+```
+madLibsForm.classList.add('hide');
+```
+
+Head back over to the browser and test once more. This time you should see the toggle! At this point, you have fully created an entire Mad Libs app! You have accepted and processed user input, and generated a fun story! All that we have left is a little styling and the ability for users to reset the form and play again. 
+
+**5. Style the Completed Story & Story Inputs**
+
+I'm going to give the completed story some padding, margin, increase the font-size, and center the text as well. Let's do this by targeting the `completed-story` section.
+
+```
+#completed-story{
+    padding: 0 5%;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 1.5em;
+    line-height: 2;
+}
+```
+
+We want the users to be able to easily see the words they input into the story, so let's give them some style. I'm going to give them a bottom border, make the text bold, change the background color, and provide some padding and margin as well. 
+
+```
+.inserted-text{
+    border-bottom: 3px solid #63A4FF;
+    font-weight: 700;
+    background-color: white;
+    padding: 0 5px;
+    margin: 0 5px;
+```
+
+**6. Toggle Generate and Reset Buttons**
+
+What happens when a user has completed the story, but they want to play again? They could refresh to reset, but let's make things easier for them. We currently toggle between the Mad Libs input area and the completed story, and we can do the same thing with buttons! Instead of having a generate button for our completed story, we could have a reset button that resets the board for us.
+
+This can be done a few different ways, but let's reuse a pattern we've already established. Let's create a variable to hold a button just like we did for our story. This reset button will need an id and an `onclick` event because we want something to happen when the button is clicked. Let's add this logic in the `submitMadLibs` function.
+
+```
+let resetButton = `<button id="madlibs-reset" onclick="resetMadLibs()">Play Again</button>`;
+```
+
+**Note:** Just another reminder to make sure your `resetButton` string uses backticks (`) and not single or double quotes!
+
+Now, we're going to use the exact same logic from earlier to add this string to the innerHTML of the `completed-story` section.
+
+```
+storySection.innerHTML += resetButton;
+```
+
+Now, when we submit the Mad Libs form, not only do we have a story, we have a new button with the text "Play Again". We passed this button a function, so let's create it. 
+
+Create a new function called `resetMadLibs`. Our main goals for this function are:
+- Hide the completed story so that we can show the Mad Libs form again
+- Reset the completed Mad Libs story
+- Reset the Mad Libs form
+- Show the Mad Libs form again
+
+Let's turn these instructions into code! First, we can use the `hide` class we created to hide our completed story section. 
+
+```
+const resetMadLibs = () => {
+    storySection.classList.add('hide');
+}
+```
+
+Next, to reset the MadLibs story, we can set the content within that section to an empty string. This will basically "reset" the `completed-story` section to its original state.
+
+```
+const resetMadLibs = () => {
+    storySection.classList.add('hide');
+    storySection.innerHTML = '';
+}
+```
+
+Then, we want to clear out the form contents that were previous input by the player. Luckily, there's reset function that we can use on our `madLibsForm` variable because JavaScript recognizes this as an HTML form element. 
+
+```
+const resetMadLibs = () => {
+    storySection.classList.add('hide');
+    storySection.innerHTML = '';
+    madLibsForm.reset();
+}
+```
+
+Lastly, let's remove the `hide` class from the Mad Libs form area so that it can be displayed again. 
+
+```
+const resetMadLibs = () => {
+    storySection.classList.add('hide');
+    storySection.innerHTML = '';
+    madLibsForm.reset();
+    madLibsForm.classList.remove('hide');
+} 
+```
+
+Now, when we submit the Mad Libs form and hit Play Again, we're taken back to the input page as if we pressed the refresh button!
+
+**7. Miscellaneous Styling **
+
+We are nearing the end of this tutorial, but there are a few miscellaneous styling changes we should make to make this app look great! Let's open `MadLibs.css` and finish this up.
+
+- Style the Buttons: Our buttons are looking a little plain, so let's give them some style. We can target both buttons at the same time. I'm going to update the height, width, add a background color, shadows, and padding/margins.
+
+```
+#madlibs-submit button, 
+#madlibs-reset {
+    height: 40px;
+    width: 250px;
+    background-color: #83eaf1;
+    border-radius: 20px;
+    border: none;
+    padding: 10px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+}
+```
+
+Next, I'm going to clean up the headers and center them.
+
+```
+h1, h2, h3{
+    margin: 0;
+}
+
+#intro{
+    padding: 0 5%;
+}
+
+.center{
+    text-align: center;
+}
+```
+
+We've added this `.center` class and targeted `intro`, but in order for use to see these changes, let's head back over to `MadLibs.html` and update our `<header>`. 
+
+```
+<header id="intro" class="center">
+```
+
+**🎉 It's time to celebrate because you've just finished creating a function and beautiful Mad Libs app!**
+
+![Mad Libs - Progression #6](https://github.com/breehall/MadLibs/blob/main/img/Mad%20Libs%20-%209.PNG)
+
+
+<h2 id="beyond-tutorial">4. Making This Tutorial Project Your Own</h2>
+
+This project has been so fun to create, and it's fine as is, but there are a few enhancement that I want to share that will allow you to make this project your own. If you're thinking about adding a Mad Libs app to your portfolio, you may also think about adding some of these features.
+
+**1. Integrate a dictionary API to look up words**
+
+Use a free API to allow your users to look up words or even create a shuffle option that will insert a word if your users get stuck
+
+**2. Allow your players to choose from more than one story**
+
+Completing the same story over and over again isn't as fun as having a library of stories to pick from. Try making this project more modular and integrating more than one story for your uses to choose from.
+
+**3. Create a feature for diction that will read the completed story our loud to users**
+
+Everyone loves to hear a good story. Integrate diction to allow your users to hear the story they created. 
+
+
+<h2 id="links-resources">5. Links & Resources Used</h2>
+
+➡️ [Project Source Code](https://github.com/breehall/MadLibs)
+
+➡️ [Full YouTube Video Tutorial by Bree Hall]()
+
+➡️ [Mad Libs Story - Fun Facts About Winter](https://www.enchantedlittleworld.com/winter-mad-libs/)
+
+➡️ [Egg Gradients](https://www.eggradients.com/category/blue-gradient)
+
+➡️ [GetCssScan Box Shadows](https://getcssscan.com/css-box-shadow-examples)
+
 
